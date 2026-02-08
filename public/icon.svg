@@ -1,0 +1,20 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- 圆角矩形背景 -->
+  <rect width="512" height="512" rx="80" fill="#2D5F4F"/>
+
+  <!-- 数字 3 -->
+  <text
+    x="256"
+    y="320"
+    font-family="SF Pro Display, PingFang SC, sans-serif"
+    font-size="320"
+    font-weight="700"
+    text-anchor="middle"
+    fill="#FDFDFB"
+  >3</text>
+
+  <!-- 底部三个装饰点 -->
+  <circle cx="194" cy="410" r="20" fill="rgba(253, 253, 251, 0.6)"/>
+  <circle cx="256" cy="410" r="20" fill="rgba(253, 253, 251, 0.6)"/>
+  <circle cx="318" cy="410" r="20" fill="rgba(253, 253, 251, 0.6)"/>
+</svg>

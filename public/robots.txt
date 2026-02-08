@@ -1,0 +1,12 @@
+# robots.txt for 今日三件
+# 集中首页权重，优化 SEO
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# 指向 sitemap
+Sitemap: https://jinri3.com/sitemap.xml
+
+# 爬取频率建议
+Crawl-delay: 1

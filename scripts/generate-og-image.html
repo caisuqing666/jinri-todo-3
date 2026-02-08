@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生成 OG 图片 - 今日三件</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: #1a1a1a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .controls {
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+    }
+
+    .controls h2 {
+      margin-top: 0;
+      color: #2D5F4F;
+    }
+
+    .controls button {
+      background: #2D5F4F;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .controls button:hover {
+      background: #1F4236;
+    }
+
+    .controls p {
+      color: #666;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    #og-canvas {
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <h2>📸 OG 图片生成器 (1200×630)</h2>
+    <button onclick="downloadOGImage()">💾 下载 OG 图片 (og-image.png)</button>
+    <p>1. 点击按钮下载图片<br>2. 保存到 <code>public/og-image.png</code></p>
+  </div>
+
+  <canvas id="og-canvas" width="1200" height="630"></canvas>
+
+  <script>
+    // 渲染 OG 图片
+    function renderOGImage() {
+      const canvas = document.getElementById('og-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // 背景 - 纸质感
+      ctx.fillStyle = '#FDFDFB';
+      ctx.fillRect(0, 0, 1200, 630);
+
+      // 纸质纹理（微妙的横线）
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.008)';
+      ctx.lineWidth = 1;
+      for (let y = 0; y < 630; y += 2) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1200, y);
+        ctx.stroke();
+      }
+
+      // 顶部装饰线
+      const gradient = ctx.createLinearGradient(100, 0, 1100, 0);
+      gradient.addColorStop(0, 'transparent');
+      gradient.addColorStop(0.5, '#2D5F4F');
+      gradient.addColorStop(1, 'transparent');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(100, 100, 1000, 2);
+
+      // 主标题 "今日三件"
+      ctx.fillStyle = '#1A1A1A';
+      ctx.font = '700 120px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('今日三件', 600, 280);
+
+      // 副标题
+      ctx.fillStyle = '#545454';
+      ctx.font = '400 42px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('在容量内，做对的事', 600, 380);
+
+      // 三个圆点装饰
+      const dotY = 480;
+      const dotSpacing = 60;
+      const dotRadius = 12;
+
+      ctx.fillStyle = '#2D5F4F';
+      for (let i = 0; i < 3; i++) {
+        const x = 600 - dotSpacing + (i * dotSpacing);
+        ctx.beginPath();
+        ctx.arc(x, dotY, dotRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 底部标签
+      ctx.fillStyle = '#8F8F8F';
+      ctx.font = '300 24px monospace';
+      ctx.fillText('极简待办清单应用', 600, 550);
+
+      // 右下角 Logo 文字
+      ctx.fillStyle = '#2D5F4F';
+      ctx.font = '500 20px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('jinri3.com', 1100, 590);
+    }
+
+    // 下载图片
+    function downloadOGImage() {
+      const canvas = document.getElementById('og-canvas');
+      const link = document.createElement('a');
+      link.download = 'og-image.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // 页面加载时渲染
+    window.addEventListener('load', renderOGImage);
+  </script>
+</body>
+</html>

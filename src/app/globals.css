@@ -1,0 +1,764 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * 今日三件 - 视觉设计系统
+ * 设计理念：日式极简主义 + 瑞士印刷风格
+ * 核心：精准排版、克制留白、纸质感、呼吸感
+ */
+
+/* ============================================
+   字体加载 - 使用 Google Fonts 的独特字体
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=DM+Mono:wght@300;400&display=swap');
+
+@layer base {
+  :root {
+    /* 颜色系统 - 纸质感 + 墨色 (增强对比度) */
+    --color-paper: #FDFDFB;
+    --color-ink: #1A1A1A;
+    --color-ink-light: #545454;
+    --color-ink-lighter: #8F8F8F;
+    --color-border: #E5E5E3;
+    --color-accent: #2D5F4F;
+    --color-accent-light: #E8F0ED;
+    --color-accent-dark: #1F4236;
+
+    /* 间距系统 - 严格 8px 网格 */
+    --space-xs: 0.5rem;   /* 8px */
+    --space-sm: 1rem;     /* 16px */
+    --space-md: 1.5rem;   /* 24px */
+    --space-lg: 2rem;     /* 32px */
+    --space-xl: 3rem;     /* 48px */
+    --space-2xl: 5rem;    /* 80px */
+
+    /* 圆角 - 精致的曲线 */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 10px;
+
+    /* 纸质纹理 */
+    --texture-paper:
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        rgba(0,0,0,0.008) 1px,
+        rgba(0,0,0,0.008) 2px
+      );
+
+    /* 阴影层级 */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12), 0 4px 8px rgba(0,0,0,0.08);
+  }
+
+  /* ============================================
+     暗色模式支持（预留，当前未启用）
+     ============================================ */
+  @media (prefers-color-scheme: dark) {
+    .dark {
+      --color-paper: #1A1A1A;
+      --color-ink: #FAFAF8;
+      --color-ink-light: #B8B8B8;
+      --color-ink-lighter: #787878;
+      --color-border: #2A2A2A;
+      --color-accent: #4A9676;
+      --color-accent-light: #2D3E38;
+      --color-accent-dark: #5FB394;
+    }
+  }
+
+  html {
+    @apply antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    min-height: 100vh;
+    /* 精致的衬线体 + 等宽数字 */
+    font-family: 'Crimson Pro', 'Source Serif Pro', 'Noto Serif SC', serif;
+    font-size: 16px;
+    line-height: 1.75;  /* 28px - 对齐到 4px 网格 */
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    /* 纸质纹理 */
+    background-image: var(--texture-paper);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 数字使用等宽字体 */
+  .font-mono {
+    font-family: 'DM Mono', 'SF Mono', 'Consolas', monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  /* 焦点样式 - 克制的下划线 */
+  *:focus {
+    @apply outline-none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* 选中文本的颜色 */
+  ::selection {
+    background-color: var(--color-accent-light);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* ============================================
+     按钮系统 - 印刷风格 (优化高度和交互)
+     ============================================ */
+  .btn {
+    height: 56px;  /* 7 * 8px - 与输入框对齐 */
+    padding: 0 32px;  /* 4 * 8px */
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-ink);
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: -1;
+  }
+
+  .btn:hover::before {
+    transform: translateY(0);
+  }
+
+  .btn:hover {
+    color: var(--color-paper);
+    transform: translateY(-1px);
+    box-shadow:
+      0 4px 12px rgba(0,0,0,0.15),
+      0 2px 4px rgba(0,0,0,0.08);
+  }
+
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+
+  .btn-primary::before {
+    background: var(--color-accent-dark);
+  }
+
+  .btn-primary:hover {
+    border-color: var(--color-accent-dark);
+  }
+
+  .btn-secondary {
+    border: 2px solid var(--color-border);
+    color: var(--color-ink-light);
+    background: white;
+  }
+
+  .btn-secondary::before {
+    background: var(--color-accent);
+  }
+
+  .btn-secondary:hover {
+    color: white;
+    border-color: var(--color-accent);
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .btn:disabled:hover::before {
+    transform: translateY(100%);
+  }
+
+  .btn:disabled:hover {
+    color: var(--color-ink);
+    transform: translateY(0);
+    box-shadow: none;
+  }
+
+  .btn-primary:disabled:hover {
+    color: var(--color-paper);
+  }
+
+  /* ============================================
+     输入框 - 纸质卡片 (优化高度和间距)
+     ============================================ */
+  .input {
+    @apply w-full;
+    height: 56px;  /* 7 * 8px */
+    padding: 16px;  /* 2 * 8px */
+    background: white;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 24px;  /* 3 * 8px */
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.05),
+      0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .input:hover {
+    border-color: var(--color-ink-light);
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.08),
+      0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .input:focus {
+    border-color: var(--color-accent);
+    box-shadow:
+      0 3px 8px rgba(45, 95, 79, 0.12),
+      0 0 0 3px var(--color-accent-light);
+  }
+
+  .input::placeholder {
+    color: var(--color-ink-lighter);
+    font-style: italic;
+  }
+
+  /* ============================================
+     任务卡片 - 纸质感 + 微妙阴影 (增强质感)
+     ============================================ */
+  .task-card {
+    background: white;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 20px 28px;  /* 优化内边距 */
+    min-height: 72px;  /* 9 * 8px - 确保触摸目标 */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.08),
+      0 1px 2px rgba(0,0,0,0.04);
+    position: relative;
+  }
+
+  .task-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(0,0,0,0.04) 50%,
+      transparent
+    );
+  }
+
+  /* Hover 状态 - 更明显的提升效果 */
+  .task-card:hover {
+    border-color: var(--color-accent);
+    box-shadow:
+      0 6px 16px rgba(0,0,0,0.10),
+      0 2px 4px rgba(0,0,0,0.06),
+      0 0 0 1px var(--color-accent-light);
+    transform: translateY(-2px);
+  }
+
+  /* 已完成状态 - 优雅的淡化 */
+  .task-card.completed {
+    opacity: 0.48;
+    background: rgba(255,255,255,0.7);
+    border-color: var(--color-border);
+  }
+
+  .task-card.completed:hover {
+    opacity: 0.6;
+    transform: translateY(-1px);
+    box-shadow:
+      0 2px 8px rgba(0,0,0,0.06),
+      0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  /* ============================================
+     空槽设计 - 虚线 + 精致排版 (优化高度和交互)
+     ============================================ */
+  .empty-slot {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 24px 28px;  /* 与任务卡片一致 */
+    min-height: 72px;  /* 9 * 8px - 与任务卡片对齐 */
+    background: transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .empty-slot:hover {
+    border-color: var(--color-accent);
+    border-style: solid;
+    background: var(--color-accent-light);
+    box-shadow:
+      0 2px 8px rgba(45, 95, 79, 0.08),
+      0 1px 3px rgba(45, 95, 79, 0.05);
+  }
+
+  .empty-slot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: var(--color-accent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .empty-slot:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* ============================================
+     链接卡片 - 呼吸感 (增强视觉反馈)
+     ============================================ */
+  .link-card {
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;  /* 优化间距 */
+    min-height: 72px;
+    background: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.06),
+      0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .link-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .link-card:hover::before {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+
+  .link-card:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-light);
+    box-shadow:
+      0 6px 20px rgba(45, 95, 79, 0.12),
+      0 2px 6px rgba(45, 95, 79, 0.08);
+    transform: translateX(4px);
+  }
+
+  /* ============================================
+     日期排版 - 印刷美学 (增强视觉层级)
+     ============================================ */
+  .date-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-light);
+    opacity: 0.85;
+  }
+
+  .count-display {
+    font-family: 'DM Mono', monospace;
+    font-size: 56px;  /* 7 * 8px */
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================
+     Toast 通知
+     ============================================ */
+  .toast {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    box-shadow:
+      0 8px 24px rgba(0,0,0,0.15),
+      0 2px 8px rgba(0,0,0,0.1);
+    animation: toast-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ============================================
+     复选框 - 精致的圆形 (增大触摸目标)
+     ============================================ */
+  .checkbox {
+    width: 40px;  /* 5 * 8px - 符合触摸目标 */
+    height: 40px;
+    padding: 8px;  /* 内部视觉 24px */
+    border: 2px solid var(--color-ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .checkbox:hover {
+    background: rgba(45, 95, 79, 0.08);
+    border-color: var(--color-accent);
+    transform: scale(1.05);
+  }
+
+  .checkbox.checked {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    transform: scale(1);
+  }
+
+  .checkbox.checked:hover {
+    background: var(--color-accent-dark);
+    border-color: var(--color-accent-dark);
+  }
+
+  .checkbox.checked svg {
+    animation: check-in 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  @keyframes check-in {
+    0% {
+      transform: scale(0) rotate(-45deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.25) rotate(-10deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  /* ============================================
+     加载动画 - 简约呼吸
+     ============================================ */
+  @keyframes breathe {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .loading {
+    animation: breathe 2s ease-in-out infinite;
+  }
+
+  /* ============================================
+     页面进入动画
+     ============================================ */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* 为任务列表添加进入动画 */
+  .task-card,
+  .empty-slot,
+  .link-card {
+    animation: fadeInUp 0.5s ease backwards;
+  }
+
+  .task-card:nth-child(1) { animation-delay: 0.05s; }
+  .task-card:nth-child(2) { animation-delay: 0.1s; }
+  .task-card:nth-child(3) { animation-delay: 0.15s; }
+  .empty-slot:nth-child(1) { animation-delay: 0.05s; }
+  .empty-slot:nth-child(2) { animation-delay: 0.1s; }
+  .empty-slot:nth-child(3) { animation-delay: 0.15s; }
+
+  /* ============================================
+     性能优化 - 减少重排
+     ============================================ */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* 文字省略 */
+  .text-ellipsis {
+    @apply truncate;
+  }
+
+  /* 网格布局 - 黄金比例 */
+  .grid-golden {
+    display: grid;
+    grid-template-columns: 1fr 1.618fr;
+    gap: var(--space-lg);
+  }
+
+  /* 垂直节奏 */
+  .rhythm-sm { margin-bottom: var(--space-sm); }
+  .rhythm-md { margin-bottom: var(--space-md); }
+  .rhythm-lg { margin-bottom: var(--space-lg); }
+  .rhythm-xl { margin-bottom: var(--space-xl); }
+  .rhythm-2xl { margin-bottom: var(--space-2xl); }
+
+  /* 平滑滚动 */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  /* GPU 加速 */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
+
+/* ============================================
+   响应式排版 - 全面优化移动端
+   ============================================ */
+
+/* 小屏手机 (iPhone SE, 小安卓) */
+@media (max-width: 375px) {
+  body {
+    font-size: 14px;
+    line-height: 1.6;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .count-display {
+    font-size: 36px;  /* 更小的屏幕 */
+  }
+
+  .date-display {
+    font-size: 12px;
+  }
+
+  .task-card {
+    padding: 14px 16px;
+    min-height: 60px;
+  }
+
+  .checkbox {
+    width: 40px;  /* 保持触摸目标 */
+    height: 40px;
+    padding: 8px;
+  }
+
+  .input,
+  .btn {
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .link-card {
+    padding: 14px 16px;
+    min-height: 60px;
+  }
+
+  .empty-slot {
+    padding: 18px 16px;
+    min-height: 60px;
+  }
+}
+
+/* 标准手机 (iPhone 12/13/14, 标准安卓) */
+@media (min-width: 376px) and (max-width: 768px) {
+  body {
+    font-size: 15px;
+    line-height: 1.7;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .count-display {
+    font-size: 40px;  /* 5 * 8px */
+  }
+
+  .task-card {
+    padding: 16px 20px;
+    min-height: 64px;  /* 8 * 8px */
+  }
+
+  .checkbox {
+    width: 44px;  /* 更大的触摸目标 */
+    height: 44px;
+    padding: 10px;
+  }
+
+  .input,
+  .btn {
+    height: 52px;  /* 更舒适的高度 */
+    font-size: 16px;
+  }
+
+  .link-card {
+    padding: 16px 20px;
+    min-height: 64px;
+  }
+
+  .empty-slot {
+    padding: 20px 20px;
+    min-height: 64px;
+  }
+}
+
+/* 平板设备 */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .task-card {
+    padding: 18px 24px;
+  }
+
+  .checkbox {
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+  }
+}
+
+/* 移动端通用优化 */
+@media (max-width: 768px) {
+  /* 移除 hover 效果，改为 active */
+  .task-card:hover {
+    transform: none;
+    box-shadow:
+      0 1px 3px rgba(0,0,0,0.08),
+      0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .task-card:active {
+    transform: scale(0.98);
+    box-shadow:
+      0 2px 6px rgba(0,0,0,0.12),
+      0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .checkbox:hover {
+    background: transparent;
+    transform: none;
+  }
+
+  .checkbox:active {
+    transform: scale(0.95);
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .link-card:hover {
+    transform: none;
+  }
+
+  .link-card:active {
+    transform: translateX(2px);
+    box-shadow:
+      0 4px 12px rgba(45, 95, 79, 0.1),
+      0 2px 4px rgba(45, 95, 79, 0.06);
+  }
+
+  .empty-slot:hover {
+    background: transparent;
+    border-color: var(--color-border);
+  }
+
+  .empty-slot:active {
+    background: var(--color-accent-light);
+    border-color: var(--color-accent);
+  }
+
+  /* 禁用双击缩放 */
+  * {
+    touch-action: manipulation;
+  }
+
+  /* 优化滚动 */
+  html {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 移除默认的点击高亮 */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
